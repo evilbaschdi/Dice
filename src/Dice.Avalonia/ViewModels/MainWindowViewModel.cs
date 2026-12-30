@@ -94,17 +94,17 @@ public class MainWindowViewModel : ViewModelBase
                                       };
         var folderPicker = await storageProvider.OpenFolderPickerAsync(folderPickerOpenOptions);
 
-#pragma warning disable CA1826
-        var storageFolder = folderPicker.FirstOrDefault();
-#pragma warning restore CA1826
-        var fullPath = FullPathOrName(storageFolder);
-        //InitialDirectory.Text = fullPath;
-        _initialDirectoryFromSettings.Value = fullPath;
+        if (folderPicker.Count > 0)
+        {
+            var path = folderPicker[0].Path.LocalPath;
+            if (path != _initialDirectoryFromSettings.Value)
+            {
+                _initialDirectoryFromSettings.Value = path;
+                _rollTheDiceResultPath.Value = null;
+            }
+        }
     }
 
-    private static string FullPathOrName(IStorageItem item) => item is null ? "(null)" : item.Path.LocalPath;
-
-    //return item.TryGetUri(out var uri) ? uri.LocalPath : item.Name;
     private async Task ThrowTheDiceCommandAction()
     {
         ThrowTheDiceContentText = await _rollTheDice.ValueAsync();

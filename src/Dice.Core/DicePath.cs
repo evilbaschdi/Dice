@@ -6,6 +6,7 @@ namespace Dice.Core;
 /// <inheritdoc />
 public class DicePath : IDicePath
 {
+    internal const string EmptyDirectoryMessage = "directory is empty";
     private readonly IFileListFromPath _filePath;
     private readonly Dictionary<string, (List<string> Result, DateTime CacheTime)> _directoryCache = new();
     private readonly TimeSpan _cacheDuration = TimeSpan.FromMinutes(5);
@@ -29,7 +30,7 @@ public class DicePath : IDicePath
                                  var folderList = GetCachedSubdirectories(initialDirectory);
                                  if (folderList == null || folderList.Count == 0)
                                  {
-                                     return "directory is empty";
+                                     return EmptyDirectoryMessage;
                                  }
 
                                  var index = RandomNumberGenerator.GetInt32(0, folderList.Count);
