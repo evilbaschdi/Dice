@@ -1,5 +1,5 @@
 using Dice.Core.Settings;
-using EvilBaschdi.Core.Extensions;
+using SWalter.Core.Extensions;
 using JetBrains.Annotations;
 
 namespace Dice.Core;

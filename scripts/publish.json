@@ -7,9 +7,10 @@
                 "win-x64",
                 "win-arm64"
             ],
-            "targetFramework": "net10.0",
+            "targetFramework": "net11.0",
             "selfContained": false,
-            "withAppLauncher": true
+            "withAppLauncher": true,
+            "appLauncherSignerThumbprint": "30A4F2F081BF787594D8543BDB2B2C9E325341ED"
         }
     ]
 }

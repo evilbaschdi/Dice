@@ -1,5 +1,5 @@
 using System.Security.Cryptography;
-using EvilBaschdi.Core.Internal;
+using SWalter.Core.Internal;
 
 namespace Dice.Core;
 

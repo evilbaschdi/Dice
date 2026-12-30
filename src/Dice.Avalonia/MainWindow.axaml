@@ -1,20 +1,17 @@
 <!-- ReSharper disable once Xaml.PathError -->
 <windowing:FAAppWindow xmlns="https://github.com/avaloniaui"
-                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                       xmlns:windowing="clr-namespace:FluentAvalonia.UI.Windowing;assembly=FluentAvalonia"
-                       xmlns:viewModels="clr-namespace:Dice.Avalonia.ViewModels"
-                       xmlns:avalonia="clr-namespace:EvilBaschdi.About.Avalonia;assembly=EvilBaschdi.About.Avalonia"
-                       xmlns:evilBaschdi="clr-namespace:EvilBaschdi.Core.Avalonia.Controls;assembly=EvilBaschdi.Core.Avalonia"
-                       x:Class="Dice.Avalonia.MainWindow"
-                       x:DataType="viewModels:MainWindowViewModel" ShowAsDialog="true"
-                       mc:Ignorable="d" Width="500" Height="250" Title="Dice" CanResize="False">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:windowing="clr-namespace:FluentAvalonia.UI.Windowing;assembly=FluentAvalonia"
+    xmlns:viewModels="clr-namespace:Dice.Avalonia.ViewModels"
+    xmlns:avalonia="clr-namespace:SWalter.About.Avalonia;assembly=SWalter.About.Avalonia"
+    xmlns:swalter="clr-namespace:SWalter.Core.Avalonia.Controls;assembly=SWalter.Core.Avalonia" x:Class="Dice.Avalonia.MainWindow" x:DataType="viewModels:MainWindowViewModel" ShowAsDialog="true" mc:Ignorable="d" Width="500" Height="250" Title="Dice" CanResize="False">
 
     <Panel Name="RootPanel">
 
         <!-- ReSharper disable once Xaml.PathError -->
-        <evilBaschdi:TitleBarControl Icon="/Assets/plainicon.ico" Name="TitleBarControl" />
+        <swalter:TitleBarControl Icon="/Assets/plainicon.ico" Name="TitleBarControl" />
 
         <Panel Name="MainPanel" Margin="0,30,0,7">
             <Grid RowDefinitions="*,46">
@@ -30,8 +27,7 @@
                     </Button>
                     <!-- throw the dice -->
                     <!-- ReSharper disable once Xaml.StyleClassNotFound -->
-                    <Button Name="ThrowTheDice" Command="{Binding ThrowTheDiceCommand}" Margin="7,47,7,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                            PointerPressed="ThrowTheDiceOnPointerPressed" ToolTip.Tip="{Binding ThrowTheDiceResultPath}">
+                    <Button Name="ThrowTheDice" Command="{Binding ThrowTheDiceCommand}" Margin="7,47,7,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="ThrowTheDiceOnPointerPressed" ToolTip.Tip="{Binding ThrowTheDiceResultPath}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                             <TextBlock Name="ThrowTheDiceContent" VerticalAlignment="Center" Text="{Binding ThrowTheDiceContentText}" />
                         </StackPanel>

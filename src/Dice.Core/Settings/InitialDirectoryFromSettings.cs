@@ -1,4 +1,4 @@
-using EvilBaschdi.Core.Settings.ByMachineAndUser;
+using SWalter.Core.Settings.ByMachineAndUser;
 
 namespace Dice.Core.Settings;
 

@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<ItemGroup>
-		<PackageReference Include="EvilBaschdi.Core" />
-		<PackageReference Include="EvilBaschdi.Core.DependencyInjection" />
-		<PackageReference Include="EvilBaschdi.Core.Settings" />
+		<PackageReference Include="SWalter.Core" />
+		<PackageReference Include="SWalter.Core.DependencyInjection" />
+		<PackageReference Include="SWalter.Core.Settings" />
 	</ItemGroup>
 
 	<ItemGroup>

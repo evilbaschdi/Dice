@@ -1,5 +1,5 @@
 using Avalonia.Controls;
-using EvilBaschdi.Core;
+using SWalter.Core;
 
 namespace Dice.Avalonia.ViewModels;
 

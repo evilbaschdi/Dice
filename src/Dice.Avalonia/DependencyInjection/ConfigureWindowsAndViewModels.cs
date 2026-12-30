@@ -1,6 +1,6 @@
 using Dice.Avalonia.ViewModels;
-using EvilBaschdi.About.Avalonia;
-using EvilBaschdi.About.Avalonia.Models;
+using SWalter.About.Avalonia;
+using SWalter.About.Avalonia.Models;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Dice.Avalonia.DependencyInjection;
