@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Dice.Avalonia.ViewModels;
-using EvilBaschdi.Core.Avalonia.DependencyInjection;
-using EvilBaschdi.Core.Avalonia.Lifetime;
+using SWalter.Core.Avalonia.DependencyInjection;
+using SWalter.Core.Avalonia.Lifetime;
 
 namespace Dice.Avalonia;
 

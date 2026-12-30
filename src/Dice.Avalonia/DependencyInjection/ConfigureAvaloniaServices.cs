@@ -1,6 +1,6 @@
-using EvilBaschdi.About.Core;
-using EvilBaschdi.Core;
-using EvilBaschdi.Core.Avalonia.Helpers;
+using SWalter.About.Core;
+using SWalter.Core;
+using SWalter.Core.Avalonia.Helpers;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Dice.Avalonia.DependencyInjection;

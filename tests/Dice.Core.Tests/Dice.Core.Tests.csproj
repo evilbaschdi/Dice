@@ -16,7 +16,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="EvilBaschdi.Core" />
+		<PackageReference Include="SWalter.Core" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -6,9 +6,9 @@ using Avalonia.Platform.Storage;
 using Dice.Avalonia.ViewModels;
 using Dice.Core;
 using Dice.Core.Settings;
-using EvilBaschdi.Core.AppHelpers;
-using EvilBaschdi.Core.Avalonia.DependencyInjection;
-using EvilBaschdi.Core.Settings.ByMachineAndUser;
+using SWalter.Core.AppHelpers;
+using SWalter.Core.Avalonia.DependencyInjection;
+using SWalter.Core.Settings.ByMachineAndUser;
 using FluentAvalonia.UI.Windowing;
 
 namespace Dice.Avalonia;

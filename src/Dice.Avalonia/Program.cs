@@ -1,7 +1,7 @@
 using Avalonia;
 using Dice.Avalonia.DependencyInjection;
-using EvilBaschdi.About.Avalonia.DependencyInjection;
-using EvilBaschdi.Core.Avalonia.AppBuilderImplementations;
+using SWalter.About.Avalonia.DependencyInjection;
+using SWalter.Core.Avalonia.AppBuilderImplementations;
 
 namespace Dice.Avalonia;
 

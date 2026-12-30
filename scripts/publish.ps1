@@ -7,7 +7,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 # Load the certificate for signing (if available)
 $cert = Get-ChildItem Cert:\CurrentUser\My -ErrorAction SilentlyContinue | Where-Object {
     # Matcht auf den Namen (egal ob mit oder ohne Leerzeichen beim "CN =")
-    $_.Subject -match "CN\s*=\s*EvilBaschdi" -and
+    $_.Subject -match "CN\s*=\s*SWalter Labs" -and
     # Stellt sicher, dass das Zertifikat überhaupt zum Signieren verwendet werden KANN (Private Key vorhanden)
     $_.HasPrivateKey -eq $true
 } | Select-Object -First 1
@@ -19,6 +19,13 @@ if (!(Test-Path $configPath)) {
     exit 1
 }
 $config = Get-Content $configPath | ConvertFrom-Json
+
+foreach ($publishItem in $config.profiles) {
+    if ($publishItem.withAppLauncher -and $publishItem.appLauncherSignerThumbprint -notmatch '\A[0-9A-Fa-f]{40}\z') {
+        throw "Profile '$($publishItem.project)' must define a trusted 40-character appLauncherSignerThumbprint before publishing."
+    }
+}
+
 $appsDirectory = "C:\Apps"
 
 # Move to repo root for dotnet commands
@@ -36,7 +43,7 @@ foreach ($publishItem in $config.profiles) {
     $selfContained = if ($publishItem.selfContained) { "--self-contained" } else { "--no-self-contained" }
 
     # Project path is relative to repo root: src/ProjectName/ProjectName.csproj
-    $projectPath = Join-Path "src" $project "$project.csproj"
+    $projectPath = Join-Path (Join-Path "src" $project) "$project.csproj"
 
     $outputBase = "$appsDirectory\$project"
 
@@ -55,21 +62,38 @@ foreach ($publishItem in $config.profiles) {
     }
 
     if ($publishItem.withAppLauncher) {
-        # Copy AppLauncher and rename it to the app name
         $appLauncherSource = "$appsDirectory\AppLauncher\win-x64\AppLauncher.exe"
         $appLauncherTarget = "$appsDirectory\$project\$project.exe"
 
-        if (Test-Path $appLauncherSource) {
-            Write-Output "Copying AppLauncher to $appLauncherTarget..."
-            if (!(Test-Path "$appsDirectory\$project")) {
-                New-Item -ItemType Directory -Path "$appsDirectory\$project" -Force
+        if (!(Test-Path -LiteralPath $appLauncherSource -PathType Leaf)) {
+            throw "AppLauncher not found at $appLauncherSource."
+        }
+
+        Write-Output "Verifying and copying AppLauncher to $appLauncherTarget..."
+        if (!(Test-Path "$appsDirectory\$project")) {
+            New-Item -ItemType Directory -Path "$appsDirectory\$project" -Force
+        }
+
+        $appLauncherTemp = "$appLauncherTarget.$([guid]::NewGuid().ToString('N')).tmp"
+        try {
+            Copy-Item -LiteralPath $appLauncherSource -Destination $appLauncherTemp -ErrorAction Stop
+            $launcherSignature = Get-AuthenticodeSignature -LiteralPath $appLauncherTemp
+            if ($launcherSignature.Status -ne "Valid") {
+                throw "AppLauncher signature is not valid: $($launcherSignature.StatusMessage)"
             }
-            Copy-Item -Path $appLauncherSource -Destination $appLauncherTarget -Force
-            Write-Output "Launcher ready: $appLauncherTarget"
+
+            if ($launcherSignature.SignerCertificate.Thumbprint -ine $publishItem.appLauncherSignerThumbprint) {
+                throw "AppLauncher signer thumbprint mismatch. Expected $($publishItem.appLauncherSignerThumbprint), got $($launcherSignature.SignerCertificate.Thumbprint)."
+            }
+
+            Move-Item -LiteralPath $appLauncherTemp -Destination $appLauncherTarget -Force -ErrorAction Stop
         }
-        else {
-            Write-Warning "AppLauncher not found at $appLauncherSource"
+        finally {
+            if (Test-Path -LiteralPath $appLauncherTemp) {
+                Remove-Item -LiteralPath $appLauncherTemp -Force -ErrorAction Stop
+            }
         }
+        Write-Output "Launcher ready: $appLauncherTarget"
     }
 }
 

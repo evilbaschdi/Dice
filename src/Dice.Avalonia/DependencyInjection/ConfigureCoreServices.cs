@@ -1,8 +1,8 @@
 using Dice.Core;
 using Dice.Core.Settings;
-using EvilBaschdi.Core.AppHelpers;
-using EvilBaschdi.Core.Internal;
-using EvilBaschdi.Core.Settings.ByMachineAndUser;
+using SWalter.Core.AppHelpers;
+using SWalter.Core.Internal;
+using SWalter.Core.Settings.ByMachineAndUser;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Dice.Avalonia.DependencyInjection;
