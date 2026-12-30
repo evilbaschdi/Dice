@@ -8,7 +8,6 @@ using Dice.Core;
 using Dice.Core.Settings;
 using SWalter.Core.AppHelpers;
 using SWalter.Core.Avalonia.DependencyInjection;
-using SWalter.Core.Settings.ByMachineAndUser;
 using FluentAvalonia.UI.Windowing;
 
 namespace Dice.Avalonia;
@@ -38,11 +37,7 @@ public partial class MainWindow : FAAppWindow
     {
         _processByPath = new ProcessByPath();
 
-        IAppSettingsFromJsonFile appSettingsFromJsonFile = new AppSettingsFromJsonFile();
-        IAppSettingsFromJsonFileByMachineAndUser appSettingsFromJsonFileByMachineAndUser = new AppSettingsFromJsonFileByMachineAndUser();
-        IAppSettingByKey appSettingByKey = new AppSettingByKey(appSettingsFromJsonFile, appSettingsFromJsonFileByMachineAndUser);
-
-        _initialDirectoryFromSettings = new InitialDirectoryFromSettings(appSettingByKey);
+        _initialDirectoryFromSettings = ApplicationServices.GetRequiredService<IInitialDirectoryFromSettings>();
 
         _initialDirectory = _initialDirectoryFromSettings.Value;
         ThrowTheDice.IsEnabled = !string.IsNullOrWhiteSpace(_initialDirectory) && Directory.Exists(_initialDirectory);
@@ -53,12 +48,20 @@ public partial class MainWindow : FAAppWindow
     // ReSharper disable once UnusedMember.Local
     private void InitialDirectoryOnLostFocus(object sender, RoutedEventArgs e)
     {
-        if (!Directory.Exists(InitialDirectory.Text))
+        ApplyDirectory(InitialDirectory.Text);
+    }
+
+    private void ApplyDirectory(string path)
+    {
+        ThrowTheDice.IsEnabled = Directory.Exists(path);
+        if (!ThrowTheDice.IsEnabled || path == _initialDirectory)
         {
             return;
         }
 
-        _initialDirectoryFromSettings.Value = InitialDirectory.Text;
+        _initialDirectory = path;
+        _initialDirectoryFromSettings.Value = path;
+        ApplicationServices.GetRequiredService<IRollTheDiceResultPath>().Value = null;
     }
 
     [SuppressMessage("ReSharper", "UnusedParameter.Local")]
@@ -75,15 +78,16 @@ public partial class MainWindow : FAAppWindow
                                       };
         var folderPicker = await storageProvider.OpenFolderPickerAsync(folderPickerOpenOptions);
 
-        var storageFolder = folderPicker.FirstOrDefault();
-        var fullPath = FullPathOrName(storageFolder);
-        InitialDirectory.Text = fullPath;
-        _initialDirectoryFromSettings.Value = fullPath;
+        if (folderPicker.Count == 0)
+        {
+            return;
+        }
+
+        var path = folderPicker[0].Path.LocalPath;
+        InitialDirectory.Text = path;
+        ApplyDirectory(path);
     }
 
-    private static string FullPathOrName(IStorageItem item) => item is null ? "(null)" : item.Path.LocalPath;
-
-    //return item.TryGetUri(out var uri) ? uri.LocalPath : item.Name;
     private TopLevel GetTopLevel() => TopLevel.GetTopLevel(this);
     // Here you can reference various services like Clipboard or StorageProvider from topLevel instance. as TopLevel ?? throw new NullReferenceException("Invalid Owner");
 

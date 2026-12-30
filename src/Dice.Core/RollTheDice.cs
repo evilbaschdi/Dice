@@ -33,6 +33,12 @@ public class RollTheDice : IRollTheDice
     {
         var path = await _dicePath.ValueForAsync(_initialDirectoryFromSettings.Value, cancellationToken);
 
+        if (path == DicePath.EmptyDirectoryMessage)
+        {
+            _rollTheDiceResultPath.Value = null;
+            return path;
+        }
+
         _pathClickCounter.TryAdd(path, 1);
 
         var clicks = _pathClickCounter[path];
